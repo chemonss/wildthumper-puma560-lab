@@ -1,0 +1,360 @@
+<sdf version="1.9">
+  <!-- Puma 560 at 35% scale. The launch file adds this fragment to Wild Thumper. -->
+  <model name="puma_560_arm">
+    <joint name="puma_mount" type="fixed">
+      <pose relative_to="top_chassis_link">0 0 0.0125 0 0 0</pose>
+      <parent>top_chassis_link</parent>
+      <child>link1</child>
+    </joint>
+    <link name="link1">
+      <pose relative_to="puma_mount">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0.10325 0 0 1.57079633</pose>
+        <mass>0.343</mass>
+        <inertia>
+          <ixx>0.00128608565</ixx>
+          <iyy>0.00128608565</iyy>
+          <izz>0.000134456</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="link1_collision_1">
+        <pose>0 0 0.10325 0 0 1.57079633</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.028</radius>
+            <length>0.2065</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="link1_visual">
+        <pose>0 0 0 0 0 1.57079633</pose>
+        <geometry>
+          <mesh>
+            <uri>model://basic_robot/meshes/puma_link1.stl</uri>
+            <scale>0.00889 0.00889 0.00889</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.12 0.55 0.25 1</ambient>
+          <diffuse>0.12 0.55 0.25 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="j1" type="revolute">
+      <pose relative_to="link1">0 0 0.23513 1.57079633 0 0</pose>
+      <parent>link1</parent>
+      <child>link2</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.14159265</lower>
+          <upper>3.14159265</upper>
+          <effort>5</effort>
+          <velocity>0.6</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <link name="link2">
+      <pose relative_to="j1">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0.01225 0 0 0</pose>
+        <mass>0.1929375</mass>
+        <inertia>
+          <ixx>0.000152050828</ixx>
+          <iyy>0.000152050828</iyy>
+          <izz>5.79053672e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="link2_collision_1">
+        <pose>0 0 0.01225 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0245</radius>
+            <length>0.0875</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="link2_visual">
+        <pose>0 0 -0.035 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://basic_robot/meshes/puma_link2.stl</uri>
+            <scale>0.00889 0.00889 0.00889</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.8 0.1 0.1 1</ambient>
+          <diffuse>0.8 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="j2" type="revolute">
+      <pose relative_to="link2">0 0 0.052535 0 0 0</pose>
+      <parent>link2</parent>
+      <child>link3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57079633</lower>
+          <upper>1.57079633</upper>
+          <effort>5</effort>
+          <velocity>0.6</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <link name="link3">
+      <pose relative_to="j2">0 0 0 0 0 0</pose>
+      <!-- Approximate the mass distribution with the three collision primitives. -->
+      <inertial>
+        <pose>0.0283506465 0 0.0315 0 0 0</pose>
+        <mass>0.1071875</mass>
+        <inertia>
+          <ixx>0.000120128796</ixx>
+          <iyy>0.000385910280</iyy>
+          <izz>0.000477535679</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="link3_collision_1">
+        <pose>0 0 0.0315 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0735</radius>
+            <length>0.042</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="link3_collision_2">
+        <pose>0.07525 0 0.0315 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1505 0.049 0.035</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="link3_collision_3">
+        <pose>0.15113 0 0.0315 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0245</radius>
+            <length>0.035</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="link3_visual">
+        <pose>0 0 0.015225 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://basic_robot/meshes/puma_link3.stl</uri>
+            <scale>0.00889 0.00889 0.00889</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.1 0.3 0.8 1</ambient>
+          <diffuse>0.1 0.3 0.8 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="j3" type="revolute">
+      <pose relative_to="link3">0.15113 0 0.01421 0 0 -1.57079633</pose>
+      <parent>link3</parent>
+      <child>link4</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57079633</lower>
+          <upper>1.57079633</upper>
+          <effort>5</effort>
+          <velocity>0.6</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <link name="link4">
+      <pose relative_to="j3">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0399 0 -0.01421 0 0 0</pose>
+        <mass>0.1071875</mass>
+        <inertia>
+          <ixx>1.96957031e-05</ixx>
+          <iyy>0.000277490573</iyy>
+          <izz>0.000289307995</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="link4_collision_1">
+        <pose>0.0399 0 -0.01421 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.175 0.042 0.021</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="link4_visual">
+        <pose>0 0 -0.01421 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://basic_robot/meshes/puma_link4.stl</uri>
+            <scale>0.00889 0.00889 0.00889</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.12 0.55 0.25 1</ambient>
+          <diffuse>0.12 0.55 0.25 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="j4" type="revolute">
+      <pose relative_to="link4">0.126735 0 -0.01421 1.57079633 0 1.57079633</pose>
+      <parent>link4</parent>
+      <child>link5</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57079633</lower>
+          <upper>1.57079633</upper>
+          <effort>5</effort>
+          <velocity>0.6</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <link name="link5">
+      <pose relative_to="j4">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0.0231 0 0 0</pose>
+        <mass>0.025725</mass>
+        <inertia>
+          <ixx>4.53789e-06</ixx>
+          <iyy>4.53789e-06</iyy>
+          <izz>4.53789e-06</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="link5_collision_1">
+        <pose>0 0 0.0231 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.021</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <visual name="link5_visual">
+        <pose>0 0 0 0 0 1.57079633</pose>
+        <geometry>
+          <mesh>
+            <uri>model://basic_robot/meshes/puma_link5.stl</uri>
+            <scale>0.00889 0.00889 0.00889</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.8 0.1 0.1 1</ambient>
+          <diffuse>0.8 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="j5" type="revolute">
+      <pose relative_to="link5">0 0 0.02485 1.57079633 0 0</pose>
+      <parent>link5</parent>
+      <child>link6</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57079633</lower>
+          <upper>1.57079633</upper>
+          <effort>5</effort>
+          <velocity>0.6</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <link name="link6">
+      <pose relative_to="j5">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.0128625</mass>
+        <inertia>
+          <ixx>4.07044531e-07</ixx>
+          <iyy>4.07044531e-07</iyy>
+          <izz>7.09045312e-07</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="link6_visual">
+        <pose>0 0 0 3.14159265 0 1.57079633</pose>
+        <geometry>
+          <mesh>
+            <uri>model://basic_robot/meshes/puma_link6.stl</uri>
+            <scale>0.00889 0.00889 0.00889</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.12 0.55 0.25 1</ambient>
+          <diffuse>0.12 0.55 0.25 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="j6" type="revolute">
+      <pose relative_to="link6">0 0.01953 0 -1.57079633 0 0</pose>
+      <parent>link6</parent>
+      <child>link7</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57079633</lower>
+          <upper>1.57079633</upper>
+          <effort>5</effort>
+          <velocity>0.6</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <link name="link7">
+      <pose relative_to="j6">0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0.0035 0 0 0</pose>
+        <mass>0.0042875</mass>
+        <inertia>
+          <ixx>1.3568151e-07</ixx>
+          <iyy>1.3568151e-07</iyy>
+          <izz>2.36348437e-07</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="link7_collision_1">
+        <pose>0 0 0.0035 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.0105</radius>
+            <length>0.007</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="link7_visual">
+        <pose>0 0 -0.0035 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://basic_robot/meshes/puma_link7.stl</uri>
+            <scale>0.00889 0.00889 0.00889</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.1 0.3 0.8 1</ambient>
+          <diffuse>0.1 0.3 0.8 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>
